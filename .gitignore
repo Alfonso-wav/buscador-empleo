@@ -1,0 +1,7 @@
+.env
+datos/
+propuestas/
+perfil.json
+preferencias.json
+__pycache__/
+*.pyc

@@ -1,0 +1,61 @@
+{
+  "ubicacion": {"pais": "ES", "nombre": "España", "ingles": "Spain"},
+  "criterios": [
+    {"id": "encaje", "nombre": "Encaje con mi perfil"},
+    {
+      "id": "modalidad",
+      "nombre": "Modalidad y zona",
+      "opciones": [
+        {"id": "presencial", "nombre": "Presencial", "estado": "acepto"},
+        {"id": "hibrido", "nombre": "Híbrido", "estado": "acepto"},
+        {"id": "remoto", "nombre": "100% remoto", "estado": "acepto"}
+      ],
+      "zonas": [],
+      "max_dias_oficina": null
+    },
+    {"id": "rol", "nombre": "Puesto", "roles": []},
+    {
+      "id": "contrato",
+      "nombre": "Tipo de contrato",
+      "opciones": [
+        {"id": "indefinido", "nombre": "Indefinido", "estado": "acepto"},
+        {"id": "temporal", "nombre": "Temporal", "estado": "acepto"},
+        {"id": "freelance", "nombre": "Autónomo / freelance", "estado": "acepto"},
+        {"id": "practicas", "nombre": "Prácticas / beca", "estado": "acepto"}
+      ]
+    },
+    {
+      "id": "jornada",
+      "nombre": "Jornada",
+      "opciones": [
+        {"id": "completa", "nombre": "Completa", "estado": "acepto"},
+        {"id": "parcial", "nombre": "Parcial", "estado": "acepto"}
+      ]
+    },
+    {"id": "salario", "nombre": "Salario", "minimo": null, "moneda": "EUR", "veta_por_debajo": false},
+    {
+      "id": "empresa",
+      "nombre": "Tipo de empresa",
+      "opciones": [
+        {"id": "favorita", "nombre": "Empresa de mi lista de favoritas", "estado": "acepto"},
+        {"id": "directa", "nombre": "La empresa contrata para sí misma", "estado": "acepto"},
+        {"id": "intermediaria", "nombre": "ETT, agencia, consultora o subcontrata", "estado": "acepto"},
+        {"id": "vetada", "nombre": "Empresa de mi lista negra", "estado": "nunca"}
+      ],
+      "favoritas": [],
+      "vetadas": []
+    },
+    {
+      "id": "idioma",
+      "nombre": "Idioma de trabajo",
+      "opciones": [
+        {"id": "es", "nombre": "Español", "estado": "acepto"}
+      ]
+    }
+  ],
+  "busqueda": {
+    "consultas": [],
+    "excluir": [],
+    "fuentes": ["eures", "himalayas", "jobicy"]
+  }
+}

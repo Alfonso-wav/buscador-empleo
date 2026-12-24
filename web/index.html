@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de empleo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Buscador de empleo</h1>
+  <nav>
+    <button data-tab="ofertas" class="activa">Ofertas</button>
+    <button data-tab="cvs">CVs</button>
+    <button data-tab="preferencias">Preferencias</button>
+    <button data-tab="perfil">Perfil</button>
+  </nav>
+  <span id="aviso"></span>
+</header>
+
+<main>
+  <!-- OFERTAS -->
+  <section id="tab-ofertas" class="tab">
+    <div class="herramientas">
+      <button id="btn-buscar">1. Buscar ofertas</button>
+      <button id="btn-analizar">2. Analizar pendientes</button>
+      <button id="btn-manual" class="sec">Añadir oferta a mano</button>
+      <label>Ver
+        <select id="filtro-estado">
+          <option value="activas">Activas</option>
+          <option value="todas">Todas</option>
+        </select>
+      </label>
+      <input id="filtro-texto" placeholder="Filtrar por texto">
+    </div>
+    <div class="dos">
+      <ul id="lista" class="lista"></ul>
+      <article id="detalle" class="detalle"><p class="vacio">Elige una oferta.</p></article>
+    </div>
+  </section>
+
+  <!-- CVS -->
+  <section id="tab-cvs" class="tab oculto">
+    <div class="herramientas">
+      <input id="cvs-texto" placeholder="Filtrar por puesto o empresa">
+    </div>
+    <div class="dos">
+      <ul id="cvs-lista" class="lista"></ul>
+      <article id="cvs-detalle" class="detalle"><p class="vacio">Elige un CV.</p></article>
+    </div>
+  </section>
+
+  <!-- PREFERENCIAS -->
+  <section id="tab-preferencias" class="tab oculto">
+    <p class="ayuda">Ordena los criterios de más a menos importante con las flechas: el de arriba pesa más.
+      Dentro de cada criterio, ordena las opciones de preferida a menos preferida. "Nunca" descarta la oferta.</p>
+    <ol id="criterios" class="criterios"></ol>
+    <h3>Búsqueda</h3>
+    <p><button id="btn-sugerir" class="sec">Sugerir según mi perfil</button>
+      <span class="ayuda">Rellena las palabras de búsqueda, los puestos y lo que hay que excluir. Revísalo y guarda.</span></p>
+    <div class="campos">
+      <label>País donde vives<select id="b-pais"></select></label>
+      <label>Qué buscar en los títulos de las ofertas (separado por comas; con sinónimos y en los idiomas en que se publiquen)<input id="b-consultas" placeholder="arquitecta, arquitecto técnico, architect"></label>
+      <fieldset id="b-fuentes"><legend>Fuentes</legend></fieldset>
+      <label>Descartar si el título lleva (comas)<input id="b-excluir" placeholder="software, cloud"></label>
+    </div>
+    <button id="btn-guardar-prefs">Guardar y repuntuar</button>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="tab-perfil" class="tab oculto">
+    <div class="dos">
+      <div>
+        <h3>1. Importa tu CV o tu LinkedIn</h3>
+        <p class="ayuda">Abre tu CV (Word o PDF) o tu perfil de LinkedIn, selecciona todo (Ctrl+A), copia y pega aquí.
+          Solo se guardan los datos que aparecen. Si vuelves a importar, se sustituyen las secciones que traiga el texto.</p>
+        <textarea id="importar-texto" rows="10"></textarea>
+        <button id="btn-importar">Importar</button>
+        <h3>2. Contacto (sale en la cabecera del CV)</h3>
+        <div id="contacto" class="campos"></div>
+      </div>
+      <div>
+        <h3>3. Revisa y completa</h3>
+        <p class="ayuda">Los CV salen solo de aquí: lo que no pongas no aparecerá en ninguno. Cuantos más detalles y
+          cifras, mejor.</p>
+        <div id="perfil-form"></div>
+        <p><button id="btn-guardar-perfil">Guardar perfil</button></p>
+        <details><summary>Ver o editar como JSON</summary>
+          <textarea id="perfil-json" rows="24" spellcheck="false"></textarea></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-manual">
+  <form method="dialog">
+    <h3>Añadir oferta</h3>
+    <label>URL<input id="m-url" placeholder="https://..."></label>
+    <label>Texto de la oferta (si la página no se deja leer, p. ej. LinkedIn)<textarea id="m-texto" rows="10"></textarea></label>
+    <menu><button value="cancelar" class="sec">Cancelar</button><button id="m-ok" value="ok">Añadir y analizar</button></menu>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
