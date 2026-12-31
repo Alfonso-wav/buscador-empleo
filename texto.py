@@ -11,7 +11,8 @@ def normalizar(texto):
     """minúsculas, sin tildes, signos como espacios (salvo + y # de C++ / C#), con un espacio a cada lado."""
     t = unicodedata.normalize("NFKD", str(texto or "")).casefold()
     t = "".join(c for c in t if not unicodedata.combining(c))
-    return f" {' '.join(re.sub(r'[^\w+#]+|_', ' ', t).split())} "
+    palabras = re.sub(r'[^\w+#]+|_', ' ', t).split()
+    return f" {' '.join(palabras)} "
 
 
 def contiene(texto_norm, palabra):
